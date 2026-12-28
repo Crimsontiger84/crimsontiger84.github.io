@@ -10,19 +10,19 @@
   // 3 primary category palettes + 2 spare palettes for future categories
   var PALETTES = [
     [ // 0: today (Tomato Red)
-      { bg: '#E6392B', fg: '#FFFFFF' },
-      { bg: '#F55D4A', fg: '#111315' },
-      { bg: '#FBE5E1', fg: '#111315' }
+      { bg: '#C2483E', fg: '#FFFFFF' },
+      { bg: '#DD8878', fg: '#111315' },
+      { bg: '#F4E6E2', fg: '#111315' }
     ],
     [ // 1: golf (Fresh Emerald Green)
-      { bg: '#17975A', fg: '#FFFFFF' },
-      { bg: '#E0F4E8', fg: '#111315' },
-      { bg: '#27B06B', fg: '#111315' }
+      { bg: '#2F7F5C', fg: '#FFFFFF' },
+      { bg: '#E1EEE6', fg: '#111315' },
+      { bg: '#63A886', fg: '#111315' }
     ],
     [ // 2: library (Clear Cobalt Blue)
-      { bg: '#1B5EE5', fg: '#FFFFFF' },
-      { bg: '#E0EBFE', fg: '#111315' },
-      { bg: '#4E84F5', fg: '#FFFFFF' }
+      { bg: '#3A63B4', fg: '#FFFFFF' },
+      { bg: '#E3EAF5', fg: '#111315' },
+      { bg: '#7596D4', fg: '#111315' }
     ],
     [ // 3: spare 1 (Warm Amber)
       { bg: '#D97706', fg: '#FFFFFF' },
