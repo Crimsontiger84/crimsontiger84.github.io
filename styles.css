@@ -524,7 +524,7 @@ a.cover-panel::before {
   /* Face-Out First Book on Each Shelf — News prints cleanly above 3D object with zero overlap */
   a.m-cover-book {
     position: relative;
-    flex: 0 0 56%;
+    flex: 0 0 54%;
     align-self: stretch;
     background-color: var(--bg);
     color: var(--fg);

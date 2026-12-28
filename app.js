@@ -12,7 +12,8 @@
     [ // 0: today (Tomato Red)
       { bg: '#DC4034', fg: '#FFFFFF' },
       { bg: '#F27463', fg: '#111315' },
-      { bg: '#FBE5E1', fg: '#111315' }
+      { bg: '#FBE5E1', fg: '#111315' },
+      { bg: '#F8B4A6', fg: '#111315' }
     ],
     [ // 1: golf (Fresh Emerald Green)
       { bg: '#17975A', fg: '#FFFFFF' },
@@ -110,10 +111,10 @@
       var tone = pal[pos % pal.length];
       var isLongTitle = (s.name || '').length >= 10;
 
-      // Automatic height rhythm (identical to m1_modern_shelf for current 7 books)
-      var hPct = pos === 0 ? '100%' : (isLongTitle ? '96%' : (pos % 3 === 1 ? '92%' : '85%'));
-      var mH = pos === 0 ? '312px' : (isLongTitle ? '302px' : (pos % 3 === 1 ? '288px' : '268px'));
-      var mHTab = pos === 0 ? '360px' : (isLongTitle ? '348px' : (pos % 3 === 1 ? '332px' : '310px'));
+      // Automatic height rhythm (identical to m1_modern_shelf for current books; balanced 4th-book height)
+      var hPct = pos === 0 ? '100%' : (isLongTitle ? '96%' : (pos % 2 === 1 ? '92%' : '85%'));
+      var mH = pos === 0 ? '312px' : (isLongTitle ? '302px' : (pos % 2 === 1 ? '288px' : '268px'));
+      var mHTab = pos === 0 ? '360px' : (isLongTitle ? '348px' : (pos % 2 === 1 ? '332px' : '310px'));
 
       return {
         id: s.id,
