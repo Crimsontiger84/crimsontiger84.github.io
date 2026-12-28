@@ -1,0 +1,21 @@
+{
+  "name": "브래드의 서가",
+  "short_name": "브래드의 서가",
+  "description": "데일리 브리프, 영어 학습, 골프 웹진과 서재를 한눈에 여는 개인 서가",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F7F8",
+  "theme_color": "#F7F7F8",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
