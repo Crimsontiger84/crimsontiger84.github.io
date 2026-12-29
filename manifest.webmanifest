@@ -1,6 +1,6 @@
 {
-  "name": "브래드의 서가",
-  "short_name": "브래드의 서가",
+  "name": "Brad's 서재",
+  "short_name": "Brad's 서재",
   "description": "데일리 브리프, 영어 학습, 골프 웹진과 서재를 한눈에 여는 개인 서가",
   "start_url": "./",
   "display": "standalone",
