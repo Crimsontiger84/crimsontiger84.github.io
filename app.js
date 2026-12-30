@@ -488,13 +488,17 @@
       title.textContent = s.name;
       a.appendChild(title);
 
-      if (s.locked || s.external) {
+      var isNovels = Boolean(s.feed && s.feed.type === 'novels');
+      if (s.locked || s.external || isNovels) {
         var foot = document.createElement('span');
         foot.className = 'm-spine-foot';
         if (s.locked) {
           foot.appendChild(makeSvgLock());
         } else if (s.external) {
           foot.textContent = '↗';
+        } else {
+          setFootContent(foot, s, s.label);
+          refs[s.id].footEls.push(foot);
         }
         a.appendChild(foot);
       }
