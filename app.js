@@ -134,6 +134,7 @@
         hPct: hPct,
         mH: mH,
         mHTab: mHTab,
+        isLongTitle: isLongTitle,
         w: widthSteps[pos % widthSteps.length],
         wSm: widthSmSteps[pos % widthSmSteps.length]
       };
@@ -345,6 +346,7 @@
         tierBooks.forEach(function (s, idx) {
           var vol = document.createElement('div');
           vol.className = 'volume' + (idx === 0 ? ' active' : '');
+          if (s.isLongTitle) vol.setAttribute('data-long', '1');
           vol.style.setProperty('--bg', s.bg);
           vol.style.setProperty('--fg', s.fg);
           vol.style.setProperty('--h-pct', s.hPct);
@@ -470,6 +472,7 @@
     function makeMobileSpine(s) {
       var a = document.createElement('a');
       a.className = 'm-spine';
+      if (s.isLongTitle) a.setAttribute('data-long', '1');
       a.href = s.url;
       if (s.external) {
         a.target = '_blank';
@@ -663,6 +666,27 @@
         });
     }
 
+    function loadNovelsFeed(site) {
+      fetchWithTimeout(site.feed.url, FEED_TIMEOUT_MS)
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          var arr = Array.isArray(json) ? json : (Array.isArray(json.books) ? json.books : []);
+          if (!arr.length) return;
+          var names = arr.map(function (b) { return b && b.name ? String(b.name).trim() : ''; }).filter(Boolean);
+          if (!names.length) return;
+          var state = {
+            news: names.join(' · '),
+            sub: '',
+            foot: '소설 ' + arr.length + '권'
+          };
+          writeCache(site.id, state);
+          applySiteState(site, state);
+        })
+        .catch(function () {
+          // Keep cached or default summary silently
+        });
+    }
+
     sites.forEach(function (s) {
       if (!s.feed) return;
       if (s.feed.type === 'rss') {
@@ -670,6 +694,8 @@
       } else if (s.feed.type === 'books') {
         // Defer large books JSON until after initial paint
         setTimeout(function () { loadBooksFeed(s); }, 180);
+      } else if (s.feed.type === 'novels') {
+        loadNovelsFeed(s);
       }
     });
   }

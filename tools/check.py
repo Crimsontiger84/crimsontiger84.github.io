@@ -18,6 +18,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 data = json.loads((ROOT / "data/sites.json").read_text(encoding="utf-8"))
 sites, cats = data["sites"], {c["id"] for c in data["categories"]}
 bad = []
+HOME = "https://crimsontiger84.github.io/"
+novels = json.loads((ROOT / "data/novels.json").read_text(encoding="utf-8"))["books"]
 
 
 def fail(m):
@@ -40,7 +42,18 @@ for s in sites:
         fail(f"{s['id']}: noscript 링크 없음")
 
 
+nhtml = (ROOT / "novels.html").read_text(encoding="utf-8")
+for n in novels:
+    if not (ROOT / n["cover"]).is_file():
+        fail(f"소설 {n['id']}: 표지 없음")
+    if n["url"] not in nhtml:
+        fail(f"소설 {n['id']}: novels.html noscript 링크 없음")
+
+
 def alive(u):
+    own = u.removeprefix(HOME)
+    if u.startswith(HOME) and "." in own and (ROOT / own).is_file():  # 대문 자체 파일은 공개 전에도 검사 가능
+        return u, 200
     try:
         r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
         return u, urllib.request.urlopen(r, timeout=20).status
@@ -132,10 +145,47 @@ def view(job):
     return tag, m["h"], msgs
 
 
+def novel_view(job):
+    """소설 책장: 지금 목록 / 8권으로 늘었을 때 / 목록을 못 읽었을 때"""
+    name, w, h, mode = job
+    tag, msgs = f"novels-{name}-{mode}", []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_context(viewport={"width": w, "height": h}, has_touch=w < 1000, is_mobile=w < 1000).new_page()
+        pg.on("pageerror", lambda e: msgs.append(f"스크립트 오류 {e}"))
+        want = [n["url"] for n in novels]
+        if mode == "many":
+            more = novels + [{**novels[i % 2], "id": f"x{i}", "name": f"긴 제목의 소설 {i}", "url": f"https://example.com/{i}"} for i in range(3, 9)]
+            want = [n["url"] for n in more]
+            pg.route("**/data/novels.json*", lambda r: r.fulfill(json={"title": "부록: 소설 인물 참고서", "books": more}))
+        if mode == "fail":
+            pg.route("**/data/novels.json*", lambda r: r.abort())
+        pg.goto(URL + "novels.html", wait_until="load")
+        pg.wait_for_timeout(2500)
+        m = pg.evaluate(MEASURE)
+        if set(want) - set(m["links"]):
+            msgs.append(f"보이지 않는 소설 {set(want) - set(m['links'])}")
+        if m["over"] > 0:
+            msgs.append(f"가로 넘침 {m['over']}px")
+        if m["small"]:
+            msgs.append(f"44px 미만 링크 {m['small']}개")
+        if HOME not in m["links"] or "← Brad's 서재" not in m["text"]:
+            msgs.append("대문으로 가는 버튼 없음")
+        if mode == "live" and m["noimg"] and w >= 1000:
+            msgs.append(f"표지 그림 없음 {m['noimg']}")
+        if OUT:
+            OUT.mkdir(parents=True, exist_ok=True)
+            pg.screenshot(path=str(OUT / f"gw_{tag}.png"), full_page=True)
+        b.close()
+    return tag, m["h"], msgs
+
+
+njobs = [(*v, m) for v in VIEWS for m in ("live", "many")] + [(*VIEWS[0], "fail"), (*VIEWS[4], "fail")]
 jobs = [(*v, "live") for v in VIEWS] + [("pc", 1440, 900, m) for m in ("fail", "long")] + [("phone", 375, 812, m) for m in ("fail", "long")] + [("pc", 1440, 900, "flaky")]
-with ThreadPoolExecutor(4) as ex:
-    links = ex.map(alive, [s["url"] for s in sites] + [s["feed"]["url"] for s in sites if "feed" in s])
-    for tag, h, msgs in ex.map(view, jobs):
+with ThreadPoolExecutor(6) as ex:
+    links = ex.map(alive, [s["url"] for s in sites] + [s["feed"]["url"] for s in sites if "feed" in s] + [n["url"] for n in novels])
+    nviews = ex.map(novel_view, njobs)
+    for tag, h, msgs in [*ex.map(view, jobs), *nviews]:
         print(f"{tag}: 높이 {h}" + ("" if msgs else " 정상"))
         for x in msgs:
             fail(f"{tag}: {x}")

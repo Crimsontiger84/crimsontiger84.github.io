@@ -1,0 +1,7 @@
+{
+  "title": "부록: 소설 인물 참고서",
+  "books": [
+    {"id": "daemang", "name": "대망", "sub": "도쿠가와 이에야스", "count": "인물 17명", "contents": ["인물", "전투 연표"], "cover": "img/novel-daemang.webp", "url": "https://crimsontiger84.github.io/tokugawa_history/"},
+    {"id": "silmarillion", "name": "실마릴리온", "sub": "호빗 · 반지의 제왕 포함", "count": "인물 76명", "contents": ["인물", "연대표", "가계도"], "cover": "img/novel-silmarillion.webp", "url": "https://crimsontiger84.github.io/tolkien-archive/"}
+  ]
+}

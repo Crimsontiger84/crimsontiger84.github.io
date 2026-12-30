@@ -13,6 +13,6 @@
     {"id": "fairway", "category": "golf", "name": "페어웨이 2026", "url": "https://crimsontiger84.github.io/golf-monthly-2026/", "label": "월간 웹진", "summary": "월간 골프 웹진, TGL·WTGL 소식", "cover": "img/fairway.webp", "feed": {"type": "rss", "url": "https://crimsontiger84.github.io/golf-monthly-2026/rss.xml", "items": 1}},
     {"id": "brunch", "category": "golf", "name": "PM의 시야로 본 골프 산업", "url": "https://brunch.co.kr/brunchbook/crimson-golf", "label": "브래드 씀", "summary": "브런치 연재", "cover": "img/brunch.webp", "external": true},
     {"id": "reading", "category": "library", "name": "독서 기록", "url": "https://crimsontiger84.github.io/book_review/", "label": "책과 메모", "summary": "읽은 책과 남긴 생각", "cover": "img/reading.webp", "feed": {"type": "books", "url": "https://crimsontiger84.github.io/book_review/data/notion_books.json", "goal": 60}},
-    {"id": "history", "category": "library", "name": "대망(도쿠가와 이에야스)", "url": "https://crimsontiger84.github.io/tokugawa_history/", "label": "초상 · 연표", "summary": "인물 초상과 전투 연표", "cover": "img/history.webp"}
+    {"id": "novels", "category": "library", "name": "부록: 소설 인물 참고서", "url": "https://crimsontiger84.github.io/novels.html", "label": "소설별 인물", "summary": "소설 속 인물과 연표를 책별로", "cover": "img/novels.webp", "feed": {"type": "novels", "url": "https://crimsontiger84.github.io/data/novels.json"}}
   ]
 }
